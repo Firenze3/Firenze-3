@@ -34,3 +34,6 @@ Il server legge il sito del cliente, chiama Claude con la chiave dell'agente (a 
 - Il server non vede le foto: le sceglie da testo alternativo e nome file; la nota finale lo segnala.
 - "Banca dati": non cerca foto; inserisce segnaposto "foto di repertorio da inserire".
 - Siti che costruiscono i contenuti solo via JavaScript possono risultare quasi vuoti: la nota lo segnala.
+
+## Foto da banca dati
+Le variabili d'ambiente su Vercel `PEXELS_API_KEY` (usata per prima, 200 richieste/ora) e `UNSPLASH_ACCESS_KEY` (riserva se Pexels è esaurito o non trova nulla) attivano l'opzione "foto da banca dati". Basta una delle due; senza nessuna il tool si ferma con un messaggio chiaro. Il server controlla che ogni foto si carichi prima di passarla al modello.
