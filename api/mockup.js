@@ -3,6 +3,7 @@
 // La chiave arriva nell'header x-anthropic-key, viene usata per questa sola richiesta e non viene salvata né registrata.
 const { buildDossier } = require('../lib/fetchsite');
 const { SYSTEM, userMessage } = require('../lib/prompt');
+const { stockConfigured, stockPhotos } = require('../lib/photos');
 
 const API_BASE = process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com';
 const MODEL = process.env.MODEL || 'claude-sonnet-5-5';
@@ -75,6 +76,23 @@ module.exports = async function handler(req, res) {
   }
   if (ac.signal.aborted) return;
 
+  // 1b) Foto da banca dati: cercate e verificate dal server, il modello usa solo quelle
+  let stock = null;
+  if (/banca|entrambe/i.test(form.immagini)) {
+    if (!stockConfigured()) {
+      send({ t: 'error', m: 'Le foto da banca dati non sono ancora attive su questo servizio (manca la chiave Unsplash o Pexels nelle impostazioni). Scegli "Foto del sito attuale" oppure avvisa chi gestisce lo strumento.' });
+      return res.end();
+    }
+    send({ t: 'status', m: 'Cerco e controllo le foto di repertorio…' });
+    try { stock = await stockPhotos(form, dossier, { key, base: API_BASE, signal: ac.signal }); }
+    catch (e) { stock = { queries: [], photos: [] }; }
+    if (ac.signal.aborted) return;
+    if (!stock.photos.length) {
+      send({ t: 'error', m: 'Non ho trovato foto di repertorio utilizzabili per questa attività. Riprova, oppure scegli "Foto del sito attuale".' });
+      return res.end();
+    }
+  }
+
   // 2) Chiamata a Claude in streaming
   send({ t: 'status', m: 'Claude sta costruendo il mockup (può richiedere qualche minuto)…' });
   let r;
@@ -84,7 +102,7 @@ module.exports = async function handler(req, res) {
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: MODEL, max_tokens: MAX_TOKENS, stream: true, system: SYSTEM,
-        messages: [{ role: 'user', content: userMessage(form, dossier, dossierError) }]
+        messages: [{ role: 'user', content: userMessage(form, dossier, dossierError, stock) }]
       })
     });
   } catch (e) {

@@ -236,6 +236,16 @@ h3{color:var(--violet);margin:24px 0 6px}
     if(!R.some(r=>r.lvl==='bad')) add('ok','Esito','Nessun errore bloccante. Guarda comunque l\'anteprima.');
     return R;
   }
+
+  // Controllo asincrono: le immagini del mockup si caricano davvero?
+  function checkImages(html, done){
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const urls=[...new Set([...doc.querySelectorAll('img[src^="http"]')].map(i=>i.getAttribute('src')))].slice(0,40);
+    if(!urls.length){ done([{lvl:'warn',t:'Immagini',d:'Il mockup non contiene foto collegate.'}]); return; }
+    let left=urls.length, bad=[];
+    const fin=()=>{ if(--left===0){ done(bad.length? [{lvl:'bad',t:'Immagini',d:bad.length+' su '+urls.length+' non si caricano (da sostituire): '+bad.slice(0,3).map(u=>u.slice(0,60)).join(' · ')}] : [{lvl:'ok',t:'Immagini',d:urls.length+' foto collegate, tutte raggiungibili.'}]); } };
+    urls.forEach(u=>{ const im=new Image(); im.referrerPolicy='no-referrer'; im.onload=fin; im.onerror=()=>{bad.push(u);fin();}; setTimeout(()=>{ if(!im.complete){bad.push(u);im.src='';fin();} },15000); im.src=u; });
+  }
   function renderChecks(list){
     const box=$('checks'); box.textContent='';
     list.forEach(r=>{ const d=document.createElement('div'); d.className='chk '+r.lvl+'2'; const b=document.createElement('b'); b.textContent=({ok:'OK',warn:'Verifica',bad:'Correggi'})[r.lvl]; const s=document.createElement('span'); s.textContent=r.t+': '+r.d; d.append(b,s); box.append(d); });
@@ -257,6 +267,8 @@ h3{color:var(--violet);margin:24px 0 6px}
     if(done.stop==='max_tokens') html+='\n<!-- INTERROTTO -->'; // forza l'avviso "troncato"
     generated=html; fileName='mockup-'+slug(val('nome'))+'-'+new Date().toISOString().slice(0,10)+'.html';
     renderChecks(runChecks(done.stop==='max_tokens'?html.replace(/<\/html>\s*<!-- INTERROTTO -->$/,''):html));
+    const base=runChecks(done.stop==='max_tokens'?html.replace(/<\/html>\s*<!-- INTERROTTO -->$/,''):html);
+    checkImages(html,extra=>renderChecks(base.concat(extra)));
     renderNote(note);
     $('prev').srcdoc=html;
     $('usage').textContent='Token usati: '+done.usage.input+' in ingresso, '+done.usage.output+' in uscita (a carico del tuo account API).'+(done.siteRead?'':' Il sito non è stato letto: controlla i dati.');
