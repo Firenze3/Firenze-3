@@ -37,3 +37,6 @@ Il server legge il sito del cliente, chiama Claude con la chiave dell'agente (a 
 
 ## Foto da banca dati
 Le variabili d'ambiente su Vercel `PEXELS_API_KEY` (usata per prima, 200 richieste/ora) e `UNSPLASH_ACCESS_KEY` (riserva se Pexels è esaurito o non trova nulla) attivano l'opzione "foto da banca dati". Basta una delle due; senza nessuna il tool si ferma con un messaggio chiaro. Il server controlla che ogni foto si carichi prima di passarla al modello.
+
+## Scheda Google
+Con la variabile `GOOGLE_PLACES_API_KEY` (Google Cloud, Places API (New) attiva) il server legge la scheda Google del cliente: telefono, indirizzo, orari, valutazione, numero e testo delle prime recensioni. La scheda viene usata solo se il suo sito coincide con il dominio indicato nel form; altrimenti il mockup la segna "da verificare". Senza chiave il passaggio viene saltato e restano solo i dati incollati dall'agente.

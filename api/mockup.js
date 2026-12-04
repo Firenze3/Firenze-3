@@ -4,6 +4,7 @@
 const { buildDossier } = require('../lib/fetchsite');
 const { SYSTEM, userMessage } = require('../lib/prompt');
 const { stockConfigured, stockPhotos } = require('../lib/photos');
+const { googleProfile } = require('../lib/places');
 
 const API_BASE = process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com';
 const MODEL = process.env.MODEL || 'claude-sonnet-5-5';
@@ -76,6 +77,11 @@ module.exports = async function handler(req, res) {
   }
   if (ac.signal.aborted) return;
 
+  // 1a) Scheda Google (solo se la chiave Places è configurata)
+  const gprofile = await googleProfile(form);
+  if (gprofile && gprofile.verificata) send({ t: 'status', m: 'Scheda Google letta: ' + (gprofile.valutazione || '-') + ' stelle, ' + (gprofile.numero_recensioni || 0) + ' recensioni.' });
+  if (ac.signal.aborted) return;
+
   // 1b) Foto da banca dati: cercate e verificate dal server, il modello usa solo quelle
   let stock = null;
   if (/banca|entrambe/i.test(form.immagini)) {
@@ -102,7 +108,7 @@ module.exports = async function handler(req, res) {
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: MODEL, max_tokens: MAX_TOKENS, stream: true, system: SYSTEM,
-        messages: [{ role: 'user', content: userMessage(form, dossier, dossierError, stock) }]
+        messages: [{ role: 'user', content: userMessage(form, dossier, dossierError, stock, gprofile) }]
       })
     });
   } catch (e) {
