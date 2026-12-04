@@ -230,6 +230,9 @@ h3{color:var(--violet);margin:24px 0 6px}
     const ph=body?[...new Set((body.textContent.match(/\[[^\]\n]{3,80}\]/g)||[]))]:[];
     if(ph.length) add('warn','Da verificare','Segnaposto nel testo: '+ph.slice(0,8).join(' · ')+(ph.length>8?' …':''));
     if(/lorem ipsum|write your caption|slide title/i.test(html)) add('bad','Testi','Restano testi di prova.');
+    if(!/\[data-tema=["']b["']\]/.test(html)||!doc.getElementById('temaSwitch')) add('bad','Colori','Manca la seconda combinazione di colori o il bottone per cambiarla. Rigenera il mockup.');
+    else if(/\[Nome[AB]\]/.test(html)) add('bad','Colori','I nomi dei due temi nel bottone sono rimasti segnaposto.');
+    else add('ok','Colori','Due combinazioni con bottone di cambio.');
     if(!R.some(r=>r.lvl==='bad')) add('ok','Esito','Nessun errore bloccante. Guarda comunque l\'anteprima.');
     return R;
   }

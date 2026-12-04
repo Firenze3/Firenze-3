@@ -23,6 +23,17 @@
   --shadow:0 8px 24px rgba(20,20,30,.10);
   --wrap:1200px;
 }
+/* TEMA B: seconda combinazione di colori. Stesse variabili di :root, valori diversi.
+   Nessun colore va scritto fuori da queste variabili, altrimenti il bottone non lo cambia. */
+:root[data-tema="b"]{
+  --c-primary:#2b4a3f;
+  --c-accent:#b8862b;
+  --c-ink:#1c1f1d;
+  --c-ink-2:#505852;
+  --c-bg:#fbfaf6;
+  --c-bg-soft:#eef1ea;
+  --c-line:#dde2d8;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:400 17px/1.6 var(--f-body);color:var(--c-ink);background:var(--c-bg)}
@@ -66,6 +77,14 @@ h1,h2,h3{font-family:var(--f-head);line-height:1.15;margin:0 0 .5em;text-wrap:ba
 .lightbox img{max-height:88vh;border-radius:var(--radius)}
 .lightbox button{position:absolute;top:16px;right:16px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
 
+/* Selettore colori (A/B) */
+.tema-switch{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;background:var(--c-bg);color:var(--c-ink);border:1px solid var(--c-line);border-radius:999px;padding:8px 14px 8px 10px;font:600 .85rem var(--f-body);box-shadow:var(--shadow);cursor:pointer}
+.tema-switch i{display:inline-flex}
+.tema-switch i b{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.tema-switch i b+b{margin-left:-4px}
+.tema-switch .dot-p{background:var(--c-primary)}
+.tema-switch .dot-a{background:var(--c-accent)}
+
 /* Barra fissa mobile */
 .mobile-bar{display:none}
 
@@ -83,6 +102,7 @@ h1,h2,h3{font-family:var(--f-head);line-height:1.15;margin:0 0 .5em;text-wrap:ba
   .mobile-bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--c-bg);border-top:1px solid var(--c-line);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
   .mobile-bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;font-size:.8rem;font-weight:600;text-decoration:none}
   .mobile-bar a.main{background:var(--c-accent);color:#fff}
+  .tema-switch{bottom:76px;left:12px}
   body{padding-bottom:60px}
 }
 /* Landing: niente menu né link di navigazione nel footer */
@@ -145,6 +165,7 @@ body.is-landing .nav,body.is-landing .menu-toggle,body.is-landing .foot-nav{disp
     Scrivici</a>
 </nav>
 
+<button type="button" class="tema-switch" id="temaSwitch" aria-label="Cambia combinazione di colori"><i><b class="dot-p"></b><b class="dot-a"></b></i><span id="temaLabel">Colori: [NomeA]</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="lightbox" id="lightbox" aria-hidden="true"><button aria-label="Chiudi">×</button><img alt=""></div>
 
@@ -184,6 +205,11 @@ body.is-landing .nav,body.is-landing .menu-toggle,body.is-landing .foot-nav{disp
   // Menu mobile
   const nav=document.getElementById('nav'),toggle=document.querySelector('.menu-toggle');
   toggle.addEventListener('click',()=>{const o=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});
+
+  // Selettore colori A/B (cambia solo le variabili CSS)
+  const TEMI={a:'[NomeA]',b:'[NomeB]'};
+  const tsw=document.getElementById('temaSwitch'),tl=document.getElementById('temaLabel'),root=document.documentElement;
+  tsw.addEventListener('click',()=>{const b=root.getAttribute('data-tema')==='b';root.setAttribute('data-tema',b?'a':'b');tl.textContent='Colori: '+TEMI[b?'a':'b'];});
 
   // Lightbox
   const lb=document.getElementById('lightbox');
