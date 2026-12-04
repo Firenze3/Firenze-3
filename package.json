@@ -1,0 +1,8 @@
+{
+  "name": "mockup-restyling-web",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": { "dev": "node dev.js" },
+  "dependencies": { "cheerio": "^1.0.0" }
+}

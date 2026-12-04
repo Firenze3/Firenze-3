@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Nome attività] – [attività principale] a [Città]</title>
+<!-- SCAFFOLD: struttura e comportamento già pronti. Sostituisci colori, caratteri, contenuti e layout delle sezioni. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=[TitoliFont]:wght@600;700&family=[TestoFont]:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-primary:#1f3a5f;   /* dal logo del cliente */
+  --c-accent:#e07a1f;    /* accento per le CTA */
+  --c-ink:#1b1d21;       /* testo */
+  --c-ink-2:#4a4f57;     /* testo secondario */
+  --c-bg:#ffffff;
+  --c-bg-soft:#f5f3ef;
+  --c-line:#e2ded7;
+  --f-head:"[TitoliFont]", Georgia, serif;
+  --f-body:"[TestoFont]", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius:10px;
+  --shadow:0 8px 24px rgba(20,20,30,.10);
+  --wrap:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 var(--f-body);color:var(--c-ink);background:var(--c-bg)}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--c-accent);color:#fff}
+:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-head);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 1.4em;border-radius:var(--radius);border:0;font:600 1rem var(--f-body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-primary{background:var(--c-accent);color:#fff}
+.btn-ghost{background:transparent;color:inherit;border:2px solid currentColor}
+
+/* Header e menu */
+.site-header{position:sticky;top:0;z-index:50;background:var(--c-bg);border-bottom:1px solid var(--c-line)}
+.site-header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{font:700 1.3rem var(--f-head);text-decoration:none;color:var(--c-primary);display:flex;align-items:center}
+.logo img{height:48px;width:auto}
+.nav{margin-left:auto}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.nav li{position:relative}
+.nav a{display:block;padding:10px 12px;text-decoration:none;font-weight:500;border-radius:6px}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--c-primary);background:var(--c-bg-soft)}
+.nav .sub{display:none;position:absolute;top:100%;left:0;min-width:240px;background:var(--c-bg);box-shadow:var(--shadow);border-radius:var(--radius);padding:8px;flex-direction:column}
+.nav li:hover>.sub,.nav li:focus-within>.sub{display:flex}
+.header-cta{white-space:nowrap}
+.menu-toggle{display:none;margin-left:auto;background:none;border:0;padding:10px;cursor:pointer}
+
+/* Viste */
+.view{display:none}
+.view.active{display:block}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--c-ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;transition:.25s;z-index:100;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(10,10,15,.9);display:none;align-items:center;justify-content:center;z-index:120;padding:24px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:88vh;border-radius:var(--radius)}
+.lightbox button{position:absolute;top:16px;right:16px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+
+/* Barra fissa mobile */
+.mobile-bar{display:none}
+
+/* Footer */
+.site-footer{background:var(--c-ink);color:#e9e7e3;padding:56px 0 32px}
+.site-footer a{color:#fff}
+.legal{font-size:.9rem;opacity:.8;margin-top:32px}
+
+@media (max-width:900px){
+  .nav,.header-cta{display:none}
+  .menu-toggle{display:block}
+  .nav.open{display:block;position:absolute;top:72px;left:0;right:0;background:var(--c-bg);box-shadow:var(--shadow);max-height:calc(100vh - 72px);overflow:auto}
+  .nav.open ul{flex-direction:column;padding:12px}
+  .nav.open .sub{display:flex;position:static;box-shadow:none;padding-left:16px}
+  .mobile-bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--c-bg);border-top:1px solid var(--c-line);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  .mobile-bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;font-size:.8rem;font-weight:600;text-decoration:none}
+  .mobile-bar a.main{background:var(--c-accent);color:#fff}
+  body{padding-bottom:60px}
+}
+/* Landing: niente menu né link di navigazione nel footer */
+body.is-landing .nav,body.is-landing .menu-toggle,body.is-landing .foot-nav{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#" class="logo" data-view="home" aria-label="[Nome attività] – home">
+      <!-- Logo reale: <img src="URL_LOGO" alt="[Nome attività]"> ; altrimenti marchio testuale -->
+      [NOME ATTIVITÀ]
+    </a>
+    <nav class="nav" id="nav" aria-label="Menu principale">
+      <ul>
+        <li><a href="#" data-view="home" aria-current="page">Home</a></li>
+        <li><a href="#" data-soon>Chi siamo</a></li>
+        <li><a href="#" data-soon>Servizi</a>
+          <div class="sub">
+            <a href="#" data-view="interna">[Pagina interna]</a>
+            <a href="#" data-soon>[Servizio 2]</a>
+          </div>
+        </li>
+        <li><a href="#" data-soon>Contatti</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary header-cta" href="tel:+39[NUMERO]">Chiama [numero]</a>
+    <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false" aria-controls="nav">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="view active" id="view-home" aria-label="Home">
+    <!-- SEZIONI DELLA HOME -->
+  </section>
+
+  <section class="view" id="view-interna" aria-label="[Pagina interna]">
+    <!-- PAGINA INTERNA / LANDING (facoltativa: se non richiesta, elimina questa vista e i relativi data-view) -->
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <!-- Dati reali: ragione sociale, indirizzo, telefono, email, orari. Metti i link di navigazione in un blocco class="foot-nav" (nascosto sulle landing) -->
+    <p class="legal">© [anno] [Ragione sociale] · P.IVA [partita IVA] · <a href="#" data-soon>Privacy</a> · <a href="#" data-soon>Cookie</a></p>
+  </div>
+</footer>
+
+<!-- Barra fissa mobile: 2-3 azioni coerenti con gli obiettivi di conversione -->
+<nav class="mobile-bar" aria-label="Azioni rapide">
+  <a href="tel:+39[NUMERO]" class="main">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    Chiama</a>
+  <a href="#contatti">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+    Scrivici</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lightbox" id="lightbox" aria-hidden="true"><button aria-label="Chiudi">×</button><img alt=""></div>
+
+<script>
+(function(){
+  const toast=document.getElementById('toast');let t;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),2600);}
+  window.mockupToast=say;
+
+  // Navigazione tra viste
+  let current='home';
+  // Se una vista è una landing, mettila qui: nasconde le vie d'uscita (classe is-landing sul body)
+  const LANDINGS=[];
+  function show(name){
+    current=name;document.body.classList.toggle('is-landing',LANDINGS.includes(name));
+    document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+    document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.view===name));
+    window.scrollTo({top:0});
+    nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click',e=>{
+    const v=e.target.closest('[data-view]');
+    if(v){e.preventDefault();if(document.getElementById('view-'+v.dataset.view))show(v.dataset.view);else say('Pagina disponibile nel sito definitivo');return;}
+    const s=e.target.closest('[data-soon]');
+    if(s){e.preventDefault();say('Pagina disponibile nel sito definitivo');return;}
+    const g=e.target.closest('[data-lightbox]');
+    if(g){e.preventDefault();lb.querySelector('img').src=g.dataset.lightbox||g.querySelector('img').src;lb.classList.add('open');lb.setAttribute('aria-hidden','false');return;}
+    // Ancore interne (#contatti, #servizi...): tornano alla home se serve e scorrono alla sezione
+    const h=e.target.closest('a[href^="#"]');
+    if(h&&h.getAttribute('href').length>1){
+      e.preventDefault();if(current!=='home')show('home');
+      const el=document.getElementById(h.getAttribute('href').slice(1));if(el)el.scrollIntoView({behavior:'smooth'});
+      nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Menu mobile
+  const nav=document.getElementById('nav'),toggle=document.querySelector('.menu-toggle');
+  toggle.addEventListener('click',()=>{const o=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});
+
+  // Lightbox
+  const lb=document.getElementById('lightbox');
+  function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');}
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')closeLb();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
+  // Moduli simulati: nessun invio reale
+  document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return;}
+    f.reset();say('Grazie! Ti ricontatteremo al più presto.');
+  }));
+
+  // Immagini che non si caricano: sfondo neutro invece dell'icona rotta
+  document.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>{i.style.visibility='hidden';i.parentElement&&(i.parentElement.style.background='var(--c-bg-soft)');}));
+})();
+</script>
+</body>
+</html>

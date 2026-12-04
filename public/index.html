@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup restyling del sito</title>
+<style>
+:root{--red:#FF005C;--red-txt:#D6004F;--violet:#2B0052;--cyan:#20C3F3;--green:#8ED800;--yellow:#FFCE06;--ink:#000;--ink2:#3F3F3F;--soft:#FFF3E6;--line:#BFBFBF}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Futura,"Century Gothic",Arial,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--violet);color:#fff;padding:28px 20px 32px}
+.wrap{max-width:860px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;color:var(--cyan)}
+header p{margin:0;color:#fff;max-width:60ch}
+main{padding:28px 20px 64px}
+fieldset{border:0;margin:0 0 28px;padding:0}
+legend{font-weight:700;font-size:1.25rem;color:var(--violet);padding:0;margin-bottom:4px}
+.hint{color:var(--ink2);font-size:.95rem;margin:0 0 12px}
+label.t{display:block;font-weight:700;margin:14px 0 4px}
+label.t small{font-weight:400;color:var(--ink2)}
+input[type=text],input[type=url],textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-color:var(--violet)}
+.err{border-color:var(--red-txt)!important}
+.msg{color:var(--red-txt);font-size:.92rem;margin:4px 0 0;display:none}
+.msg.on{display:block}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:48px}
+.opt:hover{background:var(--soft)}
+.opt input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--violet)}
+.opt b{display:block}
+.opt span{color:var(--ink2);font-size:.95rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.sub{margin-top:12px;padding:14px;background:var(--soft);border-radius:8px}
+.hidden{display:none}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+button{font:700 19px Futura,"Century Gothic",Arial,sans-serif;min-height:52px;padding:0 28px;border-radius:8px;border:0;cursor:pointer}
+.primary{background:var(--red);color:#fff}
+.primary:hover{background:var(--red-txt)}
+.secondary{background:#fff;color:var(--violet);border:2px solid var(--violet)}
+.secondary:hover{background:var(--soft)}
+#out{display:none;margin-top:32px;border-top:4px solid var(--cyan);padding-top:24px}
+#out.on{display:block}
+#out h2{color:var(--violet);margin:0 0 6px}
+pre{white-space:pre-wrap;word-wrap:break-word;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:16px;font:15px/1.55 Consolas,"Courier New",monospace;margin:12px 0}
+.steps{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px 14px 36px;margin:16px 0;color:var(--ink2)}
+.steps li{margin:6px 0}
+.ok{color:var(--violet);font-weight:700;min-height:1.5em}
+.warn{background:#fff;border-left:0;border:1px solid var(--yellow);border-radius:8px;padding:12px 14px;margin-top:16px;font-size:.95rem}
+.warn b{color:var(--violet)}
+
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:8px 0 16px}
+.bar div{height:100%;width:30%;background:var(--cyan);animation:slide 1.4s ease-in-out infinite}
+.bar.stop div{animation:none;width:100%;background:var(--green)}
+@keyframes slide{0%{margin-left:-30%}100%{margin-left:100%}}
+.checks{margin:12px 0}
+.chk{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;font-size:.95rem}
+.chk b{flex:none;min-width:84px}
+.chk.ok2 b{color:#2f6b00}.chk.warn2 b{color:#8a6a00}.chk.bad2 b{color:var(--red-txt)}
+iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff}
+iframe.m{width:390px;max-width:100%;display:block;margin:0 auto}
+.switch{display:flex;gap:8px;margin:8px 0}
+.switch button{min-height:40px;font-size:16px;padding:0 18px}
+.switch button.on{background:var(--violet);color:#fff}
+.notebox{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.notebox p{margin:10px 0 4px;font-weight:700;color:var(--violet)}
+.notebox ul{margin:4px 0 8px;padding-left:20px}
+h3{color:var(--violet);margin:24px 0 6px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}button{width:100%}}
+@media print{header{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Mockup restyling del sito</h1>
+  <p>Compila i dati del cliente: lo strumento legge il sito, prepara il mockup con Claude e te lo consegna da scaricare.</p>
+</div></header>
+
+<main><div class="wrap">
+<form id="f" novalidate>
+
+<fieldset>
+  <legend>Accesso</legend>
+  <p class="hint">Il costo di ogni mockup viene addebitato sul tuo account API Anthropic. La chiave resta nel tuo browser e viene inviata al server solo per questa richiesta: non viene salvata.</p>
+  <label class="t" for="key">La tua chiave API Anthropic <small>(inizia con sk-ant-; la crei dalla Console Anthropic, sezione API keys)</small></label>
+  <input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+  <p class="msg" id="e-key">Inserisci la tua chiave API (inizia con sk-ant-).</p>
+  <label class="opt" style="margin-top:10px"><input type="checkbox" id="remember"><div><b>Ricordala su questo computer</b><span>Usala solo su un dispositivo tuo e personale.</span></div></label>
+  <div id="box-code" class="hidden">
+    <label class="t" for="code">Codice di accesso</label>
+    <input type="password" id="code" autocomplete="off">
+    <p class="msg" id="e-code">Inserisci il codice di accesso.</p>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>1. Il cliente</legend>
+  <label class="t" for="nome">Nome dell'attività</label>
+  <input type="text" id="nome" autocomplete="off">
+  <p class="msg" id="e-nome">Inserisci il nome dell'attività.</p>
+  <label class="t" for="sito">Sito attuale <small>(scrivi "nessuno" se non esiste)</small></label>
+  <input type="text" id="sito" placeholder="https://www.esempio.it" autocomplete="off">
+  <p class="msg" id="e-sito">Inserisci il link del sito oppure "nessuno".</p>
+</fieldset>
+
+<fieldset>
+  <legend>2. Presenze online</legend>
+  <p class="hint">Se mancano, lascia vuoto. I link vengono solo citati: Instagram, Facebook e Google bloccano la lettura automatica, quindi i dati utili vanno incollati nel campo qui sotto.</p>
+  <div class="grid2">
+    <div><label class="t" for="ig">Instagram</label><input type="text" id="ig" placeholder="https://instagram.com/…" autocomplete="off"></div>
+    <div><label class="t" for="fb">Facebook</label><input type="text" id="fb" placeholder="https://facebook.com/…" autocomplete="off"></div>
+  </div>
+  <label class="t" for="gbp">Scheda Google Business Profile <small>(link)</small></label>
+  <input type="text" id="gbp" placeholder="https://maps.app.goo.gl/… oppure https://g.page/…" autocomplete="off">
+  <label class="t" for="social">Dati copiati da social e scheda Google <small>(facoltativo ma consigliato)</small></label>
+  <textarea id="social" placeholder="Incolla qui orari, indirizzo, telefono, descrizione, numero e media delle recensioni, 2-3 recensioni recenti, testi delle ultime pubblicazioni. Lo strumento non può aprire questi profili da solo."></textarea>
+</fieldset>
+
+<fieldset>
+  <legend>3. Pagine del sito</legend>
+  <p class="hint">Il mockup mostra sempre la home con tutte le voci di menu.</p>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="alb" value="replica" checked><div><b>Replica l'alberatura attuale</b><span>Claude riprende le voci del sito esistente.</span></div></label>
+    <label class="opt"><input type="radio" name="alb" value="nuova"><div><b>Nuova alberatura</b><span>Indico io le voci di menu.</span></div></label>
+  </div>
+  <div class="sub hidden" id="box-alb">
+    <label class="t" for="voci" style="margin-top:0">Voci di menu <small>(una per riga, anche con sottovoci)</small></label>
+    <textarea id="voci" placeholder="Home&#10;Chi siamo&#10;Servizi&#10;  - Servizio 1&#10;  - Servizio 2&#10;Contatti"></textarea>
+    <p class="msg" id="e-voci">Inserisci le voci di menu oppure scegli "Replica l'alberatura attuale".</p>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>4. Pagina interna <small style="font-weight:400;color:var(--ink2)">(facoltativa)</small></legend>
+  <p class="hint">Oltre alla home puoi chiedere una pagina interna, per esempio il dettaglio di un prodotto o di un servizio.</p>
+  <label class="t" for="pag" style="margin-top:0">Descrivi la pagina</label>
+  <textarea id="pag" placeholder="Es. pagina del servizio «Cancelli in ferro su misura» con foto, caratteristiche e richiesta preventivo"></textarea>
+  <label class="opt" style="margin-top:10px"><input type="checkbox" id="land"><div><b>Falla come landing page</b><span>Una sola azione da compiere, senza menu né vie d'uscita.</span></div></label>
+  <p class="msg" id="e-land">Hai spuntato la landing: descrivi la pagina.</p>
+</fieldset>
+
+<fieldset>
+  <legend>5. Obiettivi di conversione</legend>
+  <p class="hint">Cosa deve fare il visitatore? Scegline uno o più.</p>
+  <div class="opts" id="obj">
+    <label class="opt"><input type="checkbox" value="telefonate"><div><b>Telefonate</b><span>Numero sempre visibile e pulsante "Chiama".</span></div></label>
+    <label class="opt"><input type="checkbox" value="email / modulo contatti"><div><b>Email</b><span>Modulo di richiesta e indirizzo in evidenza.</span></div></label>
+    <label class="opt"><input type="checkbox" value="drive to store (visita in negozio)"><div><b>Drive to store</b><span>Indirizzo, orari e pulsante "Indicazioni".</span></div></label>
+    <label class="opt"><input type="checkbox" value="prenotazione"><div><b>Prenotazione</b><span>Pulsante o modulo per prenotare.</span></div></label>
+    <label class="opt"><input type="checkbox" value="acquisto online"><div><b>Acquisto</b><span>Schede prodotto con pulsante "Acquista".</span></div></label>
+  </div>
+  <p class="msg" id="e-obj">Scegli almeno un obiettivo.</p>
+</fieldset>
+
+<fieldset>
+  <legend>6. Immagini</legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="img" value="le foto del sito attuale" checked><div><b>Foto del sito attuale</b><span>Solo foto del cliente, se ci sono.</span></div></label>
+    <label class="opt"><input type="radio" name="img" value="foto da banca dati gratuita"><div><b>Banca dati</b><span>Foto di repertorio con licenza libera.</span></div></label>
+    <label class="opt"><input type="radio" name="img" value="entrambe: prima le foto del cliente, la banca dati dove mancano"><div><b>Entrambe</b><span>Prima le foto del cliente, banca dati dove mancano.</span></div></label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>7. Note</legend>
+  <p class="hint">Servizi da spingere, target, cose da evitare, stile desiderato.</p>
+  <textarea id="note"></textarea>
+</fieldset>
+
+<div class="actions">
+  <button type="submit" class="primary" id="go">Genera il mockup</button>
+  <button type="button" class="secondary" id="reset">Svuota</button>
+</div>
+</form>
+
+<section id="out" aria-live="polite">
+  <h2 id="out-title">Generazione in corso</h2>
+  <p class="hint" id="status"></p>
+  <div class="bar"><div id="bar-in"></div></div>
+  <div id="result" class="hidden">
+    <div class="actions">
+      <button type="button" class="primary" id="dl">Scarica il file HTML</button>
+      <button type="button" class="secondary" id="again">Nuovo mockup</button>
+    </div>
+    <p class="ok" id="usage"></p>
+    <div id="checks" class="checks"></div>
+    <h3>Anteprima</h3>
+    <div class="switch"><button type="button" class="secondary on" id="v-d">PC</button><button type="button" class="secondary" id="v-m">Telefono</button></div>
+    <iframe id="prev" title="Anteprima del mockup" sandbox="allow-scripts"></iframe>
+    <h3>Note per te</h3>
+    <div id="notes-out" class="notebox"></div>
+  </div>
+  <p class="msg" id="e-run"></p>
+</section>
+</div></main>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const val=id=>$(id).value.trim();
+  const show=(id,on)=>$(id).classList.toggle('on',on);
+  const radio=n=>document.querySelector('input[name="'+n+'"]:checked').value;
+  let generated='', fileName='mockup.html', running=null, accessRequired=false;
+
+  // Chiave ricordata (solo se l'agente lo sceglie)
+  try{ const k=localStorage.getItem('mk_key'); if(k){ $('key').value=k; $('remember').checked=true; } }catch(_){}
+  fetch('/api/config').then(r=>r.json()).then(c=>{ accessRequired=!!c.accessCodeRequired; $('box-code').classList.toggle('hidden',!accessRequired); }).catch(()=>{});
+
+  document.querySelectorAll('input[name="alb"]').forEach(r=>r.addEventListener('change',()=>{
+    $('box-alb').classList.toggle('hidden',radio('alb')!=='nuova');
+  }));
+
+  // ---------- Controlli sul file generato ----------
+  function runChecks(html){
+    const R=[]; const add=(lvl,t,d)=>R.push({lvl,t,d});
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    if(!/<!doctype html/i.test(html.slice(0,200))) add('bad','Struttura','Manca la dichiarazione iniziale del documento.');
+    if(!/<\/html>\s*$/i.test(html.trim())) add('bad','Troncato','Il file sembra interrotto prima della fine. Rigenera il mockup.');
+    if(/italiaonline|pagine\s?gialle|paginegialle/i.test(html)) add('bad','Marchio','Compare un riferimento a Italiaonline o PagineGialle: va tolto.');
+    const tel=doc.querySelectorAll('a[href^="tel:"]').length, mail=doc.querySelectorAll('a[href^="mailto:"]').length, wa=doc.querySelectorAll('a[href*="wa.me"]').length, forms=doc.querySelectorAll('form').length;
+    if(!(tel||mail||wa||forms)) add('bad','Contatti','Nessun telefono, email, WhatsApp o modulo.');
+    else add('ok','Contatti',tel+' telefoni, '+mail+' email, '+wa+' WhatsApp, '+forms+' moduli.');
+    if(!doc.querySelector('meta[name="viewport"]')) add('bad','Mobile','Manca il meta viewport: sul telefono non sarà adattato.');
+    let dead=0; doc.querySelectorAll('a').forEach(a=>{ const h=a.getAttribute('href'); if((h===''||h==='#'||h===null)&&![...a.attributes].some(x=>x.name.startsWith('data-'))) dead++; });
+    if(dead) add('warn','Link','Ci sono '+dead+' link che non portano da nessuna parte.');
+    const views=new Set([...doc.querySelectorAll('[id^="view-"]')].map(e=>e.id.slice(5)));
+    const miss=[...new Set([...doc.querySelectorAll('[data-view]')].map(e=>e.dataset.view))].filter(v=>!views.has(v));
+    if(miss.length) add('warn','Viste','Pagine collegate ma non presenti: '+miss.join(', ')+' (mostreranno un avviso).');
+    const body=doc.body?doc.body.cloneNode(true):null; if(body){ body.querySelectorAll('script,style').forEach(e=>e.remove()); }
+    const ph=body?[...new Set((body.textContent.match(/\[[^\]\n]{3,80}\]/g)||[]))]:[];
+    if(ph.length) add('warn','Da verificare','Segnaposto nel testo: '+ph.slice(0,8).join(' · ')+(ph.length>8?' …':''));
+    if(/lorem ipsum|write your caption|slide title/i.test(html)) add('bad','Testi','Restano testi di prova.');
+    if(!R.some(r=>r.lvl==='bad')) add('ok','Esito','Nessun errore bloccante. Guarda comunque l\'anteprima.');
+    return R;
+  }
+  function renderChecks(list){
+    const box=$('checks'); box.textContent='';
+    list.forEach(r=>{ const d=document.createElement('div'); d.className='chk '+r.lvl+'2'; const b=document.createElement('b'); b.textContent=({ok:'OK',warn:'Verifica',bad:'Correggi'})[r.lvl]; const s=document.createElement('span'); s.textContent=r.t+': '+r.d; d.append(b,s); box.append(d); });
+  }
+  function renderNote(t){
+    const box=$("notes-out"); box.textContent=""; let ul=null;
+    t.split('\n').forEach(line=>{
+      const l=line.trim(); if(!l){ ul=null; return; }
+      if(/^[-•]\s+/.test(l)){ if(!ul){ ul=document.createElement('ul'); box.append(ul); } const li=document.createElement('li'); li.textContent=l.replace(/^[-•]\s+/,'').replace(/\*\*/g,''); ul.append(li); }
+      else{ ul=null; const p=document.createElement('p'); p.textContent=l.replace(/\*\*/g,''); box.append(p); }
+    });
+  }
+  const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cliente';
+
+  function finish(text,done){
+    const i=text.indexOf('<<<NOTE>>>');
+    let html=(i>=0?text.slice(0,i):text).trim().replace(/^```(?:html)?\s*/i,'').replace(/```\s*$/,'').trim();
+    const note=i>=0?text.slice(i+10).trim():'La nota finale non è arrivata: controlla i segnaposto tra parentesi quadre nel file.';
+    if(done.stop==='max_tokens') html+='\n<!-- INTERROTTO -->'; // forza l'avviso "troncato"
+    generated=html; fileName='mockup-'+slug(val('nome'))+'-'+new Date().toISOString().slice(0,10)+'.html';
+    renderChecks(runChecks(done.stop==='max_tokens'?html.replace(/<\/html>\s*<!-- INTERROTTO -->$/,''):html));
+    renderNote(note);
+    $('prev').srcdoc=html;
+    $('usage').textContent='Token usati: '+done.usage.input+' in ingresso, '+done.usage.output+' in uscita (a carico del tuo account API).'+(done.siteRead?'':' Il sito non è stato letto: controlla i dati.');
+    $('out-title').textContent='Mockup pronto'; $('status').textContent='';
+    $('bar-in').parentElement.classList.add('stop'); show('result',true); $('result').classList.remove('hidden');
+  }
+
+  async function generate(form,key,code){
+    running=new AbortController(); let text='', done=null, err=null;
+    const r=await fetch('/api/mockup',{method:'POST',signal:running.signal,
+      headers:{'Content-Type':'application/json','x-anthropic-key':key,'x-access-code':code||''},body:JSON.stringify({form})});
+    if(!r.ok && (r.headers.get('content-type')||'').includes('json')){ const j=await r.json().catch(()=>({})); throw new Error(j.m||'Errore '+r.status); }
+    if(!r.ok) throw new Error('Errore '+r.status);
+    const rd=r.body.getReader(), dec=new TextDecoder(); let buf='', chars=0;
+    for(;;){
+      const {value,done:d}=await rd.read(); if(d) break;
+      buf+=dec.decode(value,{stream:true}); let n;
+      while((n=buf.indexOf('\n'))>=0){
+        const line=buf.slice(0,n); buf=buf.slice(n+1); if(!line.trim()) continue;
+        let ev; try{ ev=JSON.parse(line); }catch(_){ continue; }
+        if(ev.t==='status') $('status').textContent=ev.m;
+        else if(ev.t==='text'){ text+=ev.d; chars+=ev.d.length; $('status').textContent='Claude sta scrivendo il mockup… ('+Math.round(chars/1000)+' mila caratteri)'; }
+        else if(ev.t==='done') done=ev;
+        else if(ev.t==='error') err=ev.m;
+      }
+    }
+    if(err) throw new Error(err);
+    if(!done) throw new Error('La generazione si è interrotta prima della fine. Riprova.');
+    finish(text,done);
+  }
+
+  $('f').addEventListener('submit',async e=>{
+    e.preventDefault(); if(running && $('go').disabled) return;
+    let ok=true;
+    const chk=(id,eid,bad)=>{ $(id).classList.toggle('err',bad); show(eid,bad); if(bad) ok=false; };
+    chk('key','e-key',!/^sk-ant-/.test(val('key')));
+    if(accessRequired) chk('code','e-code',!val('code'));
+    chk('nome','e-nome',!val('nome')); chk('sito','e-sito',!val('sito'));
+    chk('voci','e-voci',radio('alb')==='nuova' && !val('voci'));
+    chk('pag','e-land',$('land').checked && !val('pag'));
+    const none=!document.querySelector('#obj input:checked'); show('e-obj',none); if(none) ok=false;
+    if(!ok){ const first=document.querySelector('.err,.msg.on'); if(first) first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    try{ if($('remember').checked) localStorage.setItem('mk_key',val('key')); else localStorage.removeItem('mk_key'); }catch(_){}
+    const form={ nome:val('nome'), sito:val('sito'), ig:val('ig'), fb:val('fb'), gbp:val('gbp'), social:val('social'),
+      alberatura:radio('alb'), voci:val('voci'), pagina:val('pag'), landing:$('land').checked,
+      obiettivi:[...document.querySelectorAll('#obj input:checked')].map(i=>i.value), immagini:radio('img'), note:val('note') };
+    $('go').disabled=true; $('go').textContent='Generazione in corso…';
+    $('out').classList.add('on'); $('result').classList.add('hidden'); show('e-run',false);
+    $('out-title').textContent='Generazione in corso'; $('status').textContent='Avvio…'; $('bar-in').parentElement.classList.remove('stop');
+    $('out').scrollIntoView({behavior:'smooth'});
+    try{ await generate(form,val('key'),val('code')); }
+    catch(err){ if(err.name!=='AbortError'){ $('out-title').textContent='Qualcosa non ha funzionato'; $('status').textContent=''; $('bar-in').parentElement.classList.add('stop'); $('e-run').textContent=err.message; show('e-run',true); } }
+    finally{ $('go').disabled=false; $('go').textContent='Genera il mockup'; running=null; }
+  });
+
+  $('dl').addEventListener('click',()=>{
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([generated],{type:'text/html'})); a.download=fileName; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+  $('v-d').addEventListener('click',()=>{ $('prev').classList.remove('m'); $('v-d').classList.add('on'); $('v-m').classList.remove('on'); });
+  $('v-m').addEventListener('click',()=>{ $('prev').classList.add('m'); $('v-m').classList.add('on'); $('v-d').classList.remove('on'); });
+  $('again').addEventListener('click',()=>{ $('out').classList.remove('on'); window.scrollTo({top:0,behavior:'smooth'}); });
+  $('reset').addEventListener('click',()=>{
+    const k=$('key').value, rm=$('remember').checked; $('f').reset(); $('key').value=k; $('remember').checked=rm;
+    $('box-alb').classList.add('hidden'); $('out').classList.remove('on');
+    document.querySelectorAll('.err').forEach(x=>x.classList.remove('err')); document.querySelectorAll('.msg').forEach(x=>x.classList.remove('on'));
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

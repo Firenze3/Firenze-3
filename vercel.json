@@ -1,0 +1,3 @@
+{
+  "functions": { "api/mockup.js": { "maxDuration": 300 } }
+}
